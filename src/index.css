@@ -79,15 +79,166 @@
   }
 }
 
+/* ------------------------------------------------------------------ */
+/* Topo (hero) no celular                                              */
+/* Mesma composição do computador: título à esquerda, foto em arco à   */
+/* direita, e o restante logo abaixo. A foto ocupa metade da largura   */
+/* útil e o título (5 linhas curtas) é calculado para preencher a      */
+/* coluna ao lado dela: os dois crescem juntos, na mesma proporção.    */
+/* Nada aqui vale no computador.                                       */
+/* ------------------------------------------------------------------ */
+@media (max-width: 47.99rem) {
+  .hero {
+    container-type: inline-size;
+  }
+
+  .hero-grid {
+    --hero-gap: 0.75rem;
+    /* foto: metade da área útil (fallback para navegadores antigos) */
+    --hero-photo: min(calc((100vw - 2rem) * 0.5), 300px);
+    --hero-col: calc(100vw - 2rem - var(--hero-gap) - var(--hero-photo));
+    grid-template-columns: minmax(0, 1fr) var(--hero-photo);
+    grid-template-areas:
+      "title photo"
+      "desc desc"
+      "price price"
+      "cta cta"
+      "trust trust";
+    column-gap: var(--hero-gap);
+    row-gap: 0.9rem;
+  }
+
+  @supports (width: 1cqw) and (height: 1svh) {
+    .hero-grid {
+      /* com o celular deitado (tela baixa) a foto encolhe para caber na altura */
+      --hero-photo: min(calc((100cqw - 2rem) * 0.5), 300px, calc((100svh - 7.5rem) / 1.4));
+      --hero-col: calc(100cqw - 2rem - var(--hero-gap) - var(--hero-photo));
+    }
+  }
+
+  .hero-text {
+    display: contents;
+  }
+
+  .hero-photo {
+    grid-area: photo;
+    /* selos medidos em % da largura da foto (cqw): mesma proporção do computador */
+    container-type: inline-size;
+  }
+
+  .hero-badge {
+    left: -22cqw;
+    bottom: 7cqw;
+    padding: 3.6cqw 5.2cqw;
+    border-radius: 6cqw;
+  }
+
+  .hero-badge-label {
+    font-size: 4.9cqw;
+    letter-spacing: 0.1em;
+  }
+
+  .hero-badge-row {
+    gap: 1.5cqw;
+    margin-top: 0.8cqw;
+  }
+
+  .hero-badge-small {
+    font-size: 5.2cqw;
+  }
+
+  .hero-badge-price {
+    font-size: 10cqw;
+  }
+
+  .hero-chip {
+    top: 5cqw;
+    /* passa um pouco da foto, mas nunca da margem da tela (16px) */
+    right: max(-6cqw, -0.875rem);
+    gap: 2cqw;
+    padding: 2.2cqw 4.2cqw;
+    font-size: 6cqw;
+  }
+
+  .hero-chip-heart {
+    width: 6.4cqw;
+    height: 6.4cqw;
+  }
+
+  /* 5 linhas curtas: a mais longa, "Cuide hoje", mede 4,83em. A fonte é a
+     maior que cabe na coluna ao lado da foto (com 4% de folga). */
+  .hero-title {
+    grid-area: title;
+    font-size: min(calc(var(--hero-col) * 0.1988), 2.9rem);
+    line-height: 1.1;
+  }
+
+  .hero-line {
+    display: block;
+  }
+
+  .hero-desc {
+    grid-area: desc;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .hero-price {
+    grid-area: price;
+  }
+
+  .hero-cta {
+    grid-area: cta;
+  }
+
+  .hero-trust {
+    grid-area: trust;
+  }
+}
+
+/* Celulares altos: um pouco mais de respiro, como no computador */
+@media (max-width: 47.99rem) and (min-height: 760px) {
+  .hero-grid {
+    row-gap: 1.15rem;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+  }
+}
+
+/* Celulares baixos (ex.: iPhone SE): textos e botões um pouco mais compactos,
+   para o botão principal continuar na primeira tela */
+@media (max-width: 47.99rem) and (max-height: 620px) {
+  .hero-grid {
+    row-gap: 0.6rem;
+  }
+
+  .hero-desc {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .hero-cta a {
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+  }
+
+  .hero-trust {
+    font-size: 12px;
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 120px;
+    scroll-padding-top: 104px;
   }
   section[id] {
-    scroll-margin-top: 120px;
+    scroll-margin-top: 104px;
   }
   body {
+    -webkit-tap-highlight-color: transparent;
     background-color: var(--color-cream);
     color: var(--color-ink);
     font-family: var(--font-sans);

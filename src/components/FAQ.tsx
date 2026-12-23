@@ -4,9 +4,39 @@ import { useState } from "react";
 
 const QUESTIONS = [
   {
-    question: "Como funciona o processo de cremação?",
+    question: "O que é o Plano Funerário Pet?",
     answer:
-      "Após a remoção do pet, ele é encaminhado à nossa unidade, onde realizamos a cremação individual ou coletiva conforme o plano escolhido, com todo o respeito e cuidado necessários.",
+      "É um plano mensal que deixa a despedida do seu pet planejada com antecedência. Quando chegar a hora, basta entrar em contato: nossa equipe cuida da remoção, da cremação e de todos os detalhes, para que você possa se despedir com calma.",
+  },
+  {
+    question: "O plano atende na minha cidade?",
+    answer:
+      "Sim. O Plano Funerário Pet tem cobertura em todo o Brasil. Já a cremação avulsa, para quem não tem plano, é realizada na cidade de São Paulo (capital).",
+  },
+  {
+    question: "Como sei qual é o porte do meu cachorro?",
+    answer:
+      "É bem simples, não precisa saber o peso. Pequeno porte é o pet que cabe no colo (como Shih-tzu, Yorkshire e Pinscher). Médio porte chega até a altura do seu joelho (como Beagle, Cocker e a maioria dos vira-latas). Grande porte passa da altura do joelho (como Labrador, Golden e Pastor). Ficou na dúvida? Mande uma foto do seu pet no WhatsApp que a gente te ajuda.",
+  },
+  {
+    question: "Existe período de carência?",
+    answer:
+      "Sim, como em todo plano funerário existe um período de carência a partir da contratação. Nossa equipe informa o prazo exato e todas as condições no momento da contratação, com total transparência.",
+  },
+  {
+    question: "O plano vale para gatos?",
+    answer:
+      "Sim! Gatos entram no plano de Pequeno porte, a partir de R$ 14,80 por mês.",
+  },
+  {
+    question: "Tenho mais de um pet. Posso contratar para todos?",
+    answer:
+      "Pode sim! Fale com a gente pelo WhatsApp e montamos a melhor opção para toda a sua família de quatro patas.",
+  },
+  {
+    question: "Como faço para usar o plano quando precisar?",
+    answer:
+      "É só chamar nossa equipe pelo WhatsApp ou telefone, a qualquer hora do dia ou da noite. A partir daí, cuidamos de tudo.",
   },
   {
     question: "Qual a diferença entre cremação individual e coletiva?",
@@ -14,24 +44,14 @@ const QUESTIONS = [
       "Na cremação individual, apenas o seu pet é cremado e as cinzas são devolvidas em urna própria. Na coletiva, vários animais são cremados juntos e as cinzas recebem destinação sustentável, sem devolução.",
   },
   {
-    question: "Quanto tempo leva todo o processo?",
+    question: "Quanto tempo leva o processo de cremação?",
     answer:
-      "O prazo varia conforme a demanda e a unidade, mas em geral o processo é concluído em até 48 horas após a remoção.",
+      "O prazo varia conforme a demanda, mas em geral o processo é concluído em até 48 horas após a remoção.",
   },
   {
-    question: "Recebo as cinzas do meu pet de volta?",
+    question: "A cremação avulsa pode ser parcelada?",
     answer:
-      "Sim, no plano de cremação individual as cinzas são devolvidas em uma urna. No plano coletivo, não há devolução de cinzas.",
-  },
-  {
-    question: "Vocês fazem remoção do pet no local?",
-    answer:
-      "Sim, oferecemos o serviço de remoção no local, a qualquer hora do dia. Fale com um de nossos especialistas para saber mais detalhes e condições.",
-  },
-  {
-    question: "Os planos podem ser parcelados?",
-    answer:
-      "Sim, os planos de cremação podem ser parcelados em até 10x no cartão de crédito.",
+      "Sim, a cremação individual e a coletiva podem ser parceladas em até 10x no cartão de crédito.",
   },
   {
     question: "O atendimento é realmente 24 horas?",

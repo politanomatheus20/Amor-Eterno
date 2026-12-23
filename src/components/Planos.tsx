@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { Check } from "lucide-react";
+import { Check, Clock, MapPin } from "lucide-react";
+import { WhatsAppIcon } from "./icons/SocialIcons";
 import { whatsappLink } from "../lib/constants";
 
 const PLANS = [
@@ -33,7 +34,7 @@ const PLANS = [
 
 export default function Planos() {
   return (
-    <section id="planos" className="relative overflow-hidden py-20 sm:py-28 bg-sand-50">
+    <section id="cremacao" className="relative overflow-hidden py-20 sm:py-28 bg-sand-50">
       <div
         className="absolute -left-24 -top-24 -z-10 h-96 w-96 rounded-full bg-bronze-200/30 blur-3xl"
         aria-hidden="true"
@@ -48,14 +49,26 @@ export default function Planos() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6 }}
-          className="max-w-2xl mx-auto text-center mb-16"
+          className="max-w-2xl mx-auto text-center mb-12 sm:mb-16"
         >
           <span className="text-xs sm:text-sm font-semibold tracking-[0.2em] text-olive-700 uppercase">
-            Planos de Cremação
+            Cremação · Atendimento imediato
           </span>
           <h2 className="font-display text-3xl sm:text-4xl text-bronze-700 mt-4">
-            Escolha a homenagem ideal
+            Seu pet partiu? Estamos aqui agora.
           </h2>
+          <p className="mt-4 text-ink/70 sm:text-lg">
+            Remoção e cremação com todo o respeito, a qualquer hora do dia ou da
+            noite. Cuidamos de cada detalhe para você poder viver a sua despedida.
+          </p>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-sm">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 font-semibold text-bronze-700 ring-1 ring-sand-200">
+              <MapPin size={15} className="text-olive-600" /> São Paulo – capital
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 font-semibold text-bronze-700 ring-1 ring-sand-200">
+              <Clock size={15} className="text-olive-600" /> 24h, todos os dias
+            </span>
+          </div>
         </motion.div>
 
         <div className="grid grid-cols-2 gap-3 sm:gap-8 max-w-4xl mx-auto">
@@ -128,7 +141,7 @@ export default function Planos() {
               </ul>
 
               <a
-                href={whatsappLink(`Olá! Tenho interesse no plano de ${plan.name}.`)}
+                href={whatsappLink(`Olá! Preciso de atendimento para ${plan.name} em São Paulo.`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`inline-flex items-center justify-center gap-2 px-3 sm:px-6 py-2.5 sm:py-3.5 text-xs sm:text-base text-center rounded-full font-semibold transition-colors ${
@@ -137,15 +150,24 @@ export default function Planos() {
                     : "bg-bronze-600 hover:bg-bronze-700 text-cream"
                 }`}
               >
-                Quero este plano
+                <WhatsAppIcon size={16} className="shrink-0" />
+                Solicitar agora
               </a>
             </motion.div>
           ))}
         </div>
 
         <p className="text-center text-xs text-ink/50 mt-8 max-w-xl mx-auto">
-          Valores sujeitos a alteração conforme porte do animal e condições
-          específicas. Consulte um de nossos especialistas para mais detalhes.
+          Cremação disponível na cidade de São Paulo (capital). Valores sujeitos
+          a alteração conforme porte do animal e condições específicas.
+        </p>
+
+        <p className="mx-auto mt-6 max-w-xl rounded-2xl bg-white px-5 py-4 text-center text-sm text-ink/70 ring-1 ring-sand-200">
+          Mora fora de São Paulo ou quer se planejar com calma?{" "}
+          <a href="#plano-funerario" className="font-semibold text-bronze-700 underline underline-offset-2">
+            Conheça o Plano Funerário Pet
+          </a>
+          , com cobertura em todo o Brasil.
         </p>
       </div>
     </section>

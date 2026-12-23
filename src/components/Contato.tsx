@@ -4,6 +4,7 @@ import { type FormEvent, useState } from "react";
 import { CONTACT, whatsappLink } from "../lib/constants";
 
 const SERVICE_OPTIONS = [
+  "Plano Funerário Pet",
   "Cremação Individual",
   "Cremação Coletiva",
   "Remoção no Local",

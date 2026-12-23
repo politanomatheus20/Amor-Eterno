@@ -1,6 +1,6 @@
-import logo from "../assets/logo.png";
+import logo from "../assets/logo.webp";
 import { InstagramIcon, TikTokIcon, YouTubeIcon } from "./icons/SocialIcons";
-import { CONTACT } from "../lib/constants";
+import { CONTACT, NAV_LINKS } from "../lib/constants";
 
 const SOCIAL_LINKS = [
   {
@@ -20,14 +20,6 @@ const SOCIAL_LINKS = [
   },
 ];
 
-const NAV_LINKS = [
-  { label: "Início", href: "#inicio" },
-  { label: "Quem Somos", href: "#sobre" },
-  { label: "Planos", href: "#planos" },
-  { label: "Serviços", href: "#servicos" },
-  { label: "Depoimentos", href: "#depoimentos" },
-  { label: "Contato", href: "#contato" },
-];
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -41,7 +33,7 @@ export default function Footer() {
             <span className="font-display text-lg text-cream">Amor Eterno Pets</span>
           </div>
           <p className="text-sm leading-relaxed text-cream/60">
-            Cuidado, respeito e memória para quem sempre esteve ao seu lado.
+            Cuidado, respeito e memória para quem sempre esteve ao seu lado. Plano Funerário Pet em todo o Brasil e cremação em São Paulo.
           </p>
         </div>
 
